@@ -1,0 +1,671 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melody - Home</title>
+  <meta name="description" content="Melody's Home Page">
+
+  <link rel="stylesheet" href="assets/css/all.min.css">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+      body {
+          font-family: 'Inter', sans-serif;
+          background: url('bg.jpg') center center / cover no-repeat fixed;
+          color: #fff;
+          overflow-x: hidden;
+          cursor: none;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+      }
+
+    .cursor-dot {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(255,255,255,.65);
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: screen;
+      transition: transform .04s linear;
+      will-change: transform;
+    }
+
+    .splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      z-index: 5;
+      transition: opacity .28s ease;
+    }
+
+    .welcome-btn {
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid #23272a;
+      background: #111417;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 800;
+      box-shadow:
+        0 8px 16px rgba(0,0,0,.4),
+        inset 0 1px 0 rgba(255,255,255,.05);
+    }
+
+    .welcome-btn:hover {
+      background: #15191d;
+    }
+
+    .main {
+      display: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .main.show {
+      display: block;
+    }
+
+    .hero {
+      display: none;
+      position: relative;
+      width: 100%;
+      height: 150px;
+      overflow: hidden;
+      --bp: 50% 50%;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -6%;
+      background:
+        url('')
+        var(--bp) / cover
+        no-repeat;
+      filter: blur(7px) brightness(0.35);
+      opacity: .6;
+      transition: background-position .06s linear;
+      will-change: background-position;
+    }
+
+    .hero-copy {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .hero-copy h2 {
+      font-size: 18px;
+      letter-spacing: .6px;
+      color: #ededed;
+      text-transform: uppercase;
+      text-shadow: 0 0 6px rgba(255,255,255,.18);
+    }
+
+    .card {
+      width: min(92vw, 560px);
+      background: linear-gradient(180deg, rgba(18,19,21,.94), rgba(10,11,12,.95));
+      border-radius: 22px;
+      padding: 24px 24px 26px;
+      margin: 10px auto 56px;
+      position: relative;
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow:
+        0 10px 26px rgba(0,0,0,.4),
+        inset 0 1px 0 rgba(255,255,255,.04);
+      transform-style: preserve-3d;
+      transition: transform .10s ease-out;
+      contain: layout style paint;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 26px;
+      z-index: -1;
+      box-shadow:
+        0 0 26px rgba(255,255,255,.10),
+        0 0 64px rgba(255,255,255,.06);
+    }
+
+      .inner-banner {
+          height: 120px;
+          border-radius: 14px;
+          overflow: hidden;
+          position: relative;
+          margin-bottom: 16px;
+          background: url('banner.jpg') center / cover no-repeat;
+          box-shadow: inset 0 0 0 1px rgba(255,255,255,.07);
+          contain: paint;
+      }
+
+    .inner-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.45));
+    }
+
+    @keyframes sweep {
+      0% {
+        transform: skewX(-18deg) translateX(-120%);
+      }
+      48%,
+      60% {
+        transform: skewX(-18deg) translateX(130%);
+      }
+      100% {
+        transform: skewX(-18deg) translateX(130%);
+      }
+    }
+
+    .card-header {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #dcdcdc;
+      margin: 0 0 8px;
+    }
+
+    .avatar {
+      width: 86px;
+      height: 86px;
+      border-radius: 16px;
+      margin: 4px auto 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      overflow: hidden;
+      box-shadow: 0 5px 14px rgba(0,0,0,.28);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .display-name {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: .8px;
+      margin-bottom: 6px;
+    }
+
+    .bio {
+      color: #f6f6f6;
+      font-size: 14px;
+      margin-bottom: 10px;
+      text-shadow:
+        0 0 5px rgba(255,255,255,.22),
+        0 0 10px rgba(255,255,255,.16);
+      animation: bloom 4s ease-in-out infinite;
+    }
+
+    @keyframes bloom {
+      0%,
+      100% {
+        text-shadow:
+          0 0 5px rgba(255,255,255,.22),
+          0 0 10px rgba(255,255,255,.16);
+      }
+      50% {
+        text-shadow:
+          0 0 10px rgba(255,255,255,.36),
+          0 0 18px rgba(255,255,255,.24);
+      }
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      margin: 6px 0 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: inset 0 0 16px rgba(255,255,255,.05);
+      font-weight: 800;
+      letter-spacing: .3px;
+      color: #fff;
+    }
+
+    .tag .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 0 7px rgba(255,255,255,.9);
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 13px;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(180deg, #121517, #0c0e10);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow:
+        0 6px 16px rgba(0,0,0,.28),
+        inset 0 0 18px rgba(255,255,255,.04);
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform .10s ease,
+        border-color .10s ease;
+      will-change: transform;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background:
+        radial-gradient(480px 180px at var(--mx,50%) var(--my,50%), rgba(255,255,255,.14), transparent 42%);
+      transition: opacity .14s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.2);
+    }
+
+    .btn:hover::before {
+      opacity: 1;
+    }
+
+    .discord {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, rgba(20,21,23,.95), rgba(12,13,14,.92));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow:
+        0 8px 18px rgba(0,0,0,.28),
+        inset 0 0 20px rgba(255,255,255,.04);
+    }
+
+    .dpfp {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .dpfp img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .dname {
+      font-weight: 900;
+      letter-spacing: .3px;
+    }
+
+    .dstatus {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 12px;
+      color: #e1e1e1;
+    }
+
+    .dcopy {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: #0f1113;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .dcopy:hover {
+      box-shadow:
+        0 8px 18px rgba(0,0,0,.26),
+        inset 0 0 14px rgba(255,255,255,.05);
+      border-color: rgba(255,255,255,.2);
+    }
+
+    .audio {
+      display: none;
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 3;
+    }
+
+    .audio button {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: linear-gradient(180deg, #15181b, #0e1012);
+      color: #fff;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      box-shadow:
+        0 0 24px rgba(255,255,255,0.22),
+        0 0 54px rgba(255,255,255,0.12),
+        inset 0 0 18px rgba(255,255,255,0.05);
+      transition:
+        transform .12s ease,
+        box-shadow .12s ease,
+        border-color .12s ease,
+        background .12s ease;
+    }
+
+    .audio button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,0.28);
+    }
+
+    .audio button i {
+      text-shadow:
+        0 0 12px rgba(255,255,255,0.9),
+        0 0 22px rgba(255,255,255,0.5);
+    }
+
+    .audio.muted button {
+      background: linear-gradient(180deg, #111315, #0a0c0e);
+      box-shadow:
+        0 0 10px rgba(255,255,255,0.12),
+        inset 0 0 12px rgba(255,255,255,0.04);
+    }
+
+    .audio.muted button i {
+      opacity: .65;
+      text-shadow: none;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      background: #14171a;
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      opacity: 0;
+      transition: opacity .2s ease;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .inner-banner::before,
+      .card::after {
+        animation: none;
+        transition: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        height: 130px;
+      }
+
+      .card {
+        width: min(94vw, 560px);
+      }
+
+      .audio {
+        right: 10px;
+        bottom: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body><a href="" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+
+  <div class="cursor-dot" id="cDot"></div>
+
+  <div class="splash" id="splash">
+    <button class="welcome-btn" onclick="if (!window.__cfRLUnblockHandlers) return false; playSong()" data-cf-modified-f25aa1e39453288b23ff7917-="">
+      click me
+    </button>
+  </div>
+
+  <main class="main" id="main">
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <h2>
+          
+        </h2>
+      </div>
+    </section>
+
+    <section class="card" id="card">
+      <div class="inner-banner"></div>
+
+      <div class="card-header">
+        profile
+      </div>
+
+      <div class="avatar">
+        <img src="assets/img/Neko.jpg" alt="avatar" loading="lazy" referrerpolicy="no-referrer">
+      </div>
+
+      <div class="display-name">
+        Melody
+      </div>
+
+      <div class="bio">
+        Melody | No pains, no gains.
+      </div>
+
+      <div class="tag">
+        <span class="dot"></span>
+         Time flies.
+      </div>
+
+      <div class="buttons" id="btnWrap">
+        <a class="btn" href="https://space.bilibili.com/662104537" target="_blank">
+          <span>My BiliBili Channel</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+
+        
+
+      <div class="discord">
+        <div class="dpfp">
+          <script src="assets/js/rocket-loader.min.js" data-cf-settings="f25aa1e39453288b23ff7917-|49"></script><img src="" alt="Discord PFP" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='discord.png';">
+        </div>
+
+        <div>
+            <div class="dname">
+                misaka1339
+                <span class="dstatus"></span>
+            </div>
+          <div style="font-size:12px;color:#cfcfcf">
+            
+          </div>
+        </div>
+
+        <button class="dcopy" id="copyDiscord">
+          <i class="fab fa-discord"></i>
+          <span id="tag">@misaka1339</span>
+        </button>
+      </div>
+    </div></section>
+  </main>
+
+  <div class="audio" id="audioUI">
+    <button id="muteBtn" title="Mute/Unmute">
+      <i class="fas fa-volume-up"></i>
+    </button>
+  </div>
+
+  <div class="toast" id="toast">
+    Copied ✓
+  </div>
+
+  <audio id="mySong" preload="auto" src="assets/audio/music.mp3"></audio>
+
+  <script type="f25aa1e39453288b23ff7917-text/javascript">
+    const cDot     = document.getElementById('cDot');
+
+    let tx = innerWidth  / 2;
+    let ty = innerHeight / 2;
+    let mx = tx;
+    let my = ty;
+
+    addEventListener(
+      'pointermove',
+      (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+      },
+      { passive: true }
+    );
+
+    function cursorAndFX() {
+      mx += (tx - mx) * 0.22;
+      my += (ty - my) * 0.22;
+
+      cDot.style.transform = `translate(${mx - 4.5}px, ${my - 4.5}px)`;
+
+      const hero = document.getElementById('hero');
+      if (hero) {
+          const px = 50 + (mx / innerWidth  - .5) * 5;
+          const py = 50 + (my / innerHeight - .5) * 3.5;
+          hero.style.setProperty('--bp', `${px}% ${py}%`);
+      }
+      requestAnimationFrame(cursorAndFX);
+    }
+
+    const btns = [...document.querySelectorAll('.btn')];
+
+    addEventListener(
+      'pointermove',
+      (e) => {
+        for (const b of btns) {
+          const r = b.getBoundingClientRect();
+          b.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          b.style.setProperty('--my', (e.clientY - r.top)  + 'px');
+        }
+      },
+      { passive: true }
+    );
+
+    const card = document.getElementById('card');
+    let tiltT  = 0;
+
+    addEventListener(
+      'pointermove',
+      (e) => {
+        cancelAnimationFrame(tiltT);
+
+        tiltT = requestAnimationFrame(() => {
+          const r  = card.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width  / 2)) / r.width;
+          const dy = (e.clientY - (r.top  + r.height / 2)) / r.height;
+
+          card.style.transform = `perspective(900px) rotateY(${dx * 7.5}deg) rotateX(${-dy * 7.5}deg) translateZ(5px)`;
+        });
+      },
+      { passive: true }
+    );
+
+    const splash  = document.getElementById('splash');
+    const main    = document.getElementById('main');
+    const heroEl  = document.getElementById('hero');
+    const audioEl = document.getElementById('mySong');
+    const audioUI = document.getElementById('audioUI');
+    const muteBtn = document.getElementById('muteBtn');
+
+    async function playSong() {
+      splash.style.opacity = '0';
+
+      setTimeout(() => {
+        splash.style.display = 'none';
+        main.classList.add('show');
+        heroEl.style.display  = 'block';
+        audioUI.style.display = 'block';
+      }, 280);
+
+      try {
+        audioEl.volume = 1.0;
+        await audioEl.play();
+      } catch (e) {
+      }
+    }
+
+    window.playSong = playSong;
+
+    muteBtn.addEventListener('click', () => {
+      audioEl.muted = !audioEl.muted;
+
+      muteBtn.innerHTML =
+        `<i class="fas ${audioEl.muted ? 'fa-volume-mute' : 'fa-volume-up'}"></i>`;
+
+      audioUI.classList.toggle('muted', audioEl.muted);
+    });
+
+    const copyBtn = document.getElementById('copyDiscord');
+    const tag     = document.getElementById('tag');
+    const toast   = document.getElementById('toast');
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(
+          tag.textContent.replace(/^@/, '').trim()
+        );
+
+        toast.style.opacity = '1';
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+        }, 800);
+      } catch (e) {
+      }
+    });
+
+    requestAnimationFrame(cursorAndFX);
+  </script>
+<script src="assets/js/rocket-loader.min.js" data-cf-settings="f25aa1e39453288b23ff7917-|49" defer=""></script><script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cf232302bf1a414',t:'MTc3MTI5ODkyMA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+
+</body></html>
